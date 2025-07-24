@@ -3,7 +3,7 @@ input.py의 요구사항을 사용해서 shadcn UI 모달 페이지를 생성하
 """
 import asyncio
 from openrouter_client import OpenRouterClient, Message
-from input_text import INPUT
+from input_text import INPUT, INPUT_WO_DESIGN
 from planning_prompt import PLANNING_PROMPTS
 
 OPENROUTER_API = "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"
