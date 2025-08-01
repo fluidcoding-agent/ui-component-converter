@@ -3,7 +3,7 @@ import json
 import aiohttp
 from typing import Dict, List, Optional, AsyncGenerator, Any
 from dataclasses import dataclass
-from planning_prompt import PLANNING_PROMPTS
+from prompt.planning_prompt import PLANNING_PROMPTS
 
 
 @dataclass
@@ -48,7 +48,7 @@ class OpenRouterClient:
         model: str = "anthropic/claude-sonnet-4",
         system_prompt: str = "",
         messages: List[Message] = None,
-        max_tokens: int = 16382,
+        max_tokens: int = 16_382,
         temperature: float = 0.0
     ) -> AsyncGenerator[Dict[str, Any], None]:
         """
@@ -110,7 +110,7 @@ class OpenRouterClient:
         model: str = "anthropic/claude-sonnet-4",
         system_prompt: str = "",
         messages: List[Message] = None,
-        max_tokens: int = 8192,
+        max_tokens: int = 16_382,
         temperature: float = 0.0
     ) -> str:
         """

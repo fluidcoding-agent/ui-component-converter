@@ -1,0 +1,1 @@
+# shadcn prompt generator package

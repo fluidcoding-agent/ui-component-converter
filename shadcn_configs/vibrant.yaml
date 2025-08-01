@@ -1,0 +1,27 @@
+components:
+  Badge:
+    props:
+      className: font-medium
+    variant: default
+  Button:
+    props:
+      className: font-semibold
+    size: lg
+    variant: default
+  Dialog:
+    props:
+      className: ''
+  DialogContent:
+    props:
+      className: sm:max-w-xl
+    size: lg
+  Input:
+    props:
+      className: ''
+    size: lg
+project:
+  description: 활발하고 역동적인 디자인
+  name: Vibrant Design
+theme:
+  overall_style: vibrant
+  preferred_size: lg

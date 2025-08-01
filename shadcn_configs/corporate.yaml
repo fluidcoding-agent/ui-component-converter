@@ -1,0 +1,27 @@
+components:
+  Badge:
+    props:
+      className: ''
+    variant: secondary
+  Button:
+    props:
+      className: ''
+    size: default
+    variant: default
+  Dialog:
+    props:
+      className: ''
+  DialogContent:
+    props:
+      className: sm:max-w-lg
+    size: md
+  Input:
+    props:
+      className: ''
+    size: default
+project:
+  description: 기업용 안정적인 디자인
+  name: Corporate Design
+theme:
+  overall_style: modern
+  preferred_size: default

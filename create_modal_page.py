@@ -4,9 +4,10 @@ input.py의 요구사항을 사용해서 shadcn UI 모달 페이지를 생성하
 import asyncio
 from openrouter_client import OpenRouterClient, Message
 from input_text import INPUT, INPUT_WO_DESIGN
+from dsds_input_text import INPUT as DSDS_INPUT
 from planning_prompt import PLANNING_PROMPTS
 
-OPENROUTER_API = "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"
+OPENROUTER_API = ""
 
 async def create_modal_page():
     """AI Planning Agent를 사용해서 모달 페이지 생성 계획 수립"""
@@ -18,7 +19,7 @@ async def create_modal_page():
         system_prompt = PLANNING_PROMPTS
         
         messages = [
-            Message(role="user", content=INPUT)
+            Message(role="user", content=DSDS_INPUT)
         ]
 
         print("=" * 80)
@@ -28,7 +29,7 @@ async def create_modal_page():
             model="anthropic/claude-sonnet-4",
             system_prompt=system_prompt,
             messages=messages,
-            max_tokens=8192,
+            max_tokens=16_384,
             temperature=0.0
         ):
             if 'choices' in chunk and len(chunk['choices']) > 0:

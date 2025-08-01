@@ -1,0 +1,27 @@
+components:
+  Badge:
+    props:
+      className: ''
+    variant: outline
+  Button:
+    props:
+      className: ''
+    size: sm
+    variant: outline
+  Dialog:
+    props:
+      className: ''
+  DialogContent:
+    props:
+      className: sm:max-w-md
+    size: sm
+  Input:
+    props:
+      className: ''
+    size: sm
+project:
+  description: 깔끔하고 미니멀한 디자인
+  name: Minimal Design
+theme:
+  overall_style: minimal
+  preferred_size: sm
