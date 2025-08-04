@@ -38,6 +38,23 @@ python -m virtualenv venv
 pip install -r requirements.txt
 ```
 
+### Pre-commit 설정 (선택사항)
+
+코드 품질을 유지하기 위해 pre-commit hook을 설정할 수 있습니다:
+
+```bash
+# pre-commit 설치
+pip install pre-commit
+
+# pre-commit hook 설치
+pre-commit install
+
+# 모든 파일에 대해 pre-commit 실행 (초기 설정 시)
+pre-commit run --all-files
+```
+
+pre-commit이 설정되면 커밋할 때마다 자동으로 코드 스타일 검사 및 포맷팅이 실행됩니다.
+
 ### 사용 방법
 
 #### JSON 기반 변환기 실행
