@@ -1,5 +1,4 @@
-"""
-DSDS UI 프롬프트 자동 생성기
+"""DSDS UI 프롬프트 자동 생성기
 
 사용법:
 1. HTML 구조나 레이아웃 설명을 입력
@@ -15,17 +14,17 @@ generate_dsds_prompt(
 )
 """
 
+
 def generate_dsds_prompt(
     component_name: str,
     component_title: str,
     html_structure: str,
     required_components: list,
     component_description: str = "",
-    additional_features: list = None
+    additional_features: list = None,
 ):
-    """
-    DSDS UI 프롬프트를 자동 생성하는 함수
-    
+    """DSDS UI 프롬프트를 자동 생성하는 함수
+
     Args:
         component_name: 컴포넌트 이름 (예: "TranslationOptionsModal")
         component_title: 컴포넌트 제목 (예: "번역 옵션 모달")
@@ -34,22 +33,23 @@ def generate_dsds_prompt(
         component_description: 컴포넌트 설명 (선택사항)
         additional_features: 추가 기능 리스트 (선택사항)
     """
-    
     if additional_features is None:
         additional_features = []
-    
+
     # 컴포넌트 구조 분석 및 생성
     component_structure = analyze_html_structure(html_structure)
-    
+
     # 필요한 컴포넌트들의 import 문 생성
     import_statements = generate_import_statements(required_components)
-    
+
     # 컴포넌트별 Props 설명 생성
     component_props = generate_component_props(required_components)
-    
+
     # React 컴포넌트 코드 생성
-    react_component = generate_react_component(component_name, component_structure, required_components)
-    
+    react_component = generate_react_component(
+        component_name, component_structure, required_components
+    )
+
     # 최종 프롬프트 생성
     prompt = f'''INPUT = """
 <task>
@@ -306,36 +306,38 @@ dsds list
 - Modal 컴포넌트가 CLI에 없다면 기본 HTML dialog나 div로 대체하여 구현
 </task>
 """'''
-    
+
     return prompt
+
 
 def analyze_html_structure(html_structure: str) -> str:
     """HTML 구조를 분석하여 컴포넌트 구조 트리를 생성"""
     # 간단한 HTML 파싱 및 구조 분석
     # 실제로는 더 정교한 파싱이 필요하지만, 예시로 기본 구조 제공
-    
+
     structure_lines = [
         "ComponentName",
         "├─ Modal (dsds-ui) - 전체 모달 컨테이너",
-        "│  ├─ title: \"컴포넌트 제목\"",
-        "│  ├─ size: \"md\" (640px width)",
+        '│  ├─ title: "컴포넌트 제목"',
+        '│  ├─ size: "md" (640px width)',
         "│  ├─ trigger: 모달을 여는 버튼",
         "│  ├─ content: 모달 본문 내용",
         "│  │  └─ [HTML 구조에 따른 내용]",
         "│  └─ footer: 푸터 영역",
-        "│     └─ Button 컴포넌트들"
+        "│     └─ Button 컴포넌트들",
     ]
-    
+
     return "\n".join(structure_lines)
+
 
 def generate_import_statements(components: list) -> str:
     """필요한 컴포넌트들의 import 문 생성"""
     imports = []
-    
+
     # 기본 React import
     imports.append("import React from 'react';")
     imports.append("// 핵심 중요: 반드시 CLI로 설치된 컴포넌트에서만 import하세요!")
-    
+
     # 각 컴포넌트별 import 생성
     component_imports = {
         "button": 'import { Button } from "@/components/ui/button"',
@@ -348,30 +350,34 @@ def generate_import_statements(components: list) -> str:
         "checkbox": 'import { Checkbox } from "@/components/ui/checkbox"',
         "badge": 'import { Badge } from "@/components/ui/badge"',
         "avatar": 'import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"',
-        "tabs": 'import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"'
+        "tabs": 'import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"',
     }
-    
+
     for component in components:
         if component in component_imports:
             imports.append(component_imports[component])
-    
+
     # 아이콘 import
     imports.append('import { X, ArrowRight } from "lucide-react"')
-    
+
     # 금지된 import 예시
     imports.append("")
     imports.append("// 절대 이런 import를 하지 마세요!")
     imports.append('// import { Dialog, DialogContent } from "./components/ui/dialog"')
     imports.append('// import { Input } from "./components/ui/input"')
-    
+
     return "\n".join(imports)
+
 
 def generate_individual_install_commands(components: list) -> str:
     """개별 컴포넌트 설치 명령어 생성"""
     commands = []
     for component in components:
-        commands.append(f"npx D:\\workspace\\dsds-component\\packages\\dsds-cli\\dist\\index.js add {component}")
+        commands.append(
+            f"npx D:\\workspace\\dsds-component\\packages\\dsds-cli\\dist\\index.js add {component}"
+        )
     return "\n".join(commands)
+
 
 def generate_component_descriptions(components: list) -> str:
     """컴포넌트별 설명 생성"""
@@ -398,22 +404,25 @@ def generate_component_descriptions(components: list) -> str:
         "avatar": """10. **Avatar** - 프로필 이미지
    - `Avatar`, `AvatarFallback`, `AvatarImage`""",
         "tabs": """11. **Tabs** - 탭 네비게이션
-   - `Tabs`, `TabsContent`, `TabsList`, `TabsTrigger`"""
+   - `Tabs`, `TabsContent`, `TabsList`, `TabsTrigger`""",
     }
-    
+
     result = []
     for i, component in enumerate(components, 1):
         if component in descriptions:
             # 번호를 올바르게 조정
-            desc = descriptions[component].replace(f"{list(descriptions.keys()).index(component) + 1}.", f"{i}.")
+            desc = descriptions[component].replace(
+                f"{list(descriptions.keys()).index(component) + 1}.", f"{i}."
+            )
             result.append(desc)
-    
+
     return "\n\n".join(result)
+
 
 def generate_additional_dependencies(components: list) -> str:
     """추가 의존성 생성"""
     deps = []
-    
+
     if "radio-group" in components:
         deps.append('    "@radix-ui/react-radio-group": "^1.2.2"')
     if "select" in components:
@@ -426,10 +435,11 @@ def generate_additional_dependencies(components: list) -> str:
         deps.append('    "@radix-ui/react-tabs": "^1.1.2"')
     if "avatar" in components:
         deps.append('    "@radix-ui/react-avatar": "^1.1.2"')
-    
+
     if deps:
         return ",\n" + ",\n".join(deps)
     return ""
+
 
 def generate_component_props(components: list) -> str:
     """컴포넌트별 Props 설명 생성"""
@@ -577,19 +587,25 @@ interface TabsProps {
   <TabsContent value="tab1">탭 1 내용</TabsContent>
   <TabsContent value="tab2">탭 2 내용</TabsContent>
 </Tabs>
-```"""
+```""",
     }
-    
+
     result = []
     for i, component in enumerate(components, 1):
         if component in props_descriptions:
             # 번호를 올바르게 조정
-            desc = props_descriptions[component].replace(f"#### {list(props_descriptions.keys()).index(component) + 1}.", f"#### {i}.")
+            desc = props_descriptions[component].replace(
+                f"#### {list(props_descriptions.keys()).index(component) + 1}.",
+                f"#### {i}.",
+            )
             result.append(desc)
-    
+
     return "\n\n".join(result)
 
-def generate_react_component(component_name: str, structure: str, components: list) -> str:
+
+def generate_react_component(
+    component_name: str, structure: str, components: list
+) -> str:
     """React 컴포넌트 코드 생성"""
     # 기본 컴포넌트 템플릿
     template = f"""import React from 'react';
@@ -616,11 +632,11 @@ export function {component_name}({{
 
   return (
     <>
-      {{/* 
+      {{/*
         주의: Modal 컴포넌트는 현재 DSDS CLI에 포함되지 않았습니다.
         대신 기본 HTML dialog 요소나 다른 방법을 사용하거나,
         Modal 컴포넌트가 CLI에 추가될 때까지 기다려야 합니다.
-        
+
         현재 사용 가능한 컴포넌트만으로 구현하는 예시:
       */}}
       <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
@@ -638,13 +654,13 @@ export function {component_name}({{
               <span className="sr-only">창닫기</span>
             </Button>
           </div>
-          
+
           {{/* 모달 본문 */}}
           <div className="p-6 space-y-6">
             {{/* 여기에 실제 컴포넌트 내용 구현 */}}
             <div>컴포넌트 내용을 구현하세요</div>
           </div>
-          
+
           {{/* 모달 푸터 */}}
           <div className="flex justify-end gap-2 p-6 border-t">
             <Button
@@ -705,8 +721,9 @@ export function App() {{
     </div>
   )
 }}"""
-    
+
     return template
+
 
 def generate_styling_guidelines(structure: str) -> str:
     """스타일링 가이드라인 생성"""
@@ -725,6 +742,7 @@ def generate_styling_guidelines(structure: str) -> str:
 - **확인 버튼**: `default` variant, `lg` size
 - **취소 버튼**: `secondary` variant, `lg` size"""
 
+
 def generate_test_items(components: list) -> str:
     """테스트 항목 생성"""
     test_items = {
@@ -737,26 +755,28 @@ def generate_test_items(components: list) -> str:
         "checkbox": "   - 체크박스 선택 동작",
         "badge": "   - 배지 스타일 적용",
         "avatar": "   - 아바타 이미지 표시",
-        "tabs": "   - 탭 전환 동작"
+        "tabs": "   - 탭 전환 동작",
     }
-    
+
     result = []
     for component in components:
         if component in test_items:
             result.append(test_items[component])
-    
+
     return "\n".join(result)
+
 
 def generate_additional_features(features: list) -> str:
     """추가 기능 생성"""
     if not features:
         return ""
-    
+
     result = []
     for i, feature in enumerate(features, 6):
         result.append(f"{i}. **{feature}**")
-    
+
     return "\n".join(result)
+
 
 # 사용 예시
 if __name__ == "__main__":
@@ -827,7 +847,7 @@ if __name__ == "__main__":
         """,
         required_components=["button", "card", "select", "radio-group", "label"],
         component_description="사용자가 번역 또는 요약 기능을 선택하고, LLM과 언어를 설정할 수 있는 모달",
-        additional_features=["상태 관리", "폼 검증", "다국어 지원"]
+        additional_features=["상태 관리", "폼 검증", "다국어 지원"],
     )
-    
+
     print(translation_prompt)

@@ -4,7 +4,7 @@
 
 당신이 제안한 방식을 완벽하게 구현했습니다:
 
-```
+```text
 1단계: HTML 분석 → 컴포넌트 추출 → JSON 생성
 2단계: 사용자가 JSON에서 variant 선택 및 편집
 3단계: 편집된 JSON 기반으로 shadcn 코드 생성
@@ -42,7 +42,7 @@ json_path = extractor.extract_components_to_json(html_string, "my_components.jso
         },
         "sizes": {
           "available": ["default", "sm", "lg", "icon"],
-          "selected": "default", 
+          "selected": "default",
           "description": "컴포넌트 크기"
         },
         "props": {
@@ -93,6 +93,7 @@ result = mapper.convert_with_json_workflow(html_string, "edited_components.json"
 ```
 
 **결과:**
+
 ```jsx
 <Button variant="outline" size="sm" className="hover:bg-blue-50 transition-colors">
   클립보드복사
@@ -137,11 +138,13 @@ result = mapper.convert_with_json_workflow(html_string, "edited_components.json"
 ### 예시 1: Button 컴포넌트 커스터마이징
 
 **원본 HTML:**
+
 ```html
 <button class="basic-btn icon-only">클립보드복사</button>
 ```
 
 **생성된 JSON:**
+
 ```json
 {
   "Button": {
@@ -160,6 +163,7 @@ result = mapper.convert_with_json_workflow(html_string, "edited_components.json"
 ```
 
 **사용자 편집:**
+
 ```json
 {
   "Button": {
@@ -181,6 +185,7 @@ result = mapper.convert_with_json_workflow(html_string, "edited_components.json"
 ```
 
 **최종 결과:**
+
 ```jsx
 <Button variant="outline" size="sm" className="font-medium hover:bg-gray-50">
   클립보드복사
@@ -190,7 +195,8 @@ result = mapper.convert_with_json_workflow(html_string, "edited_components.json"
 ### 예시 2: Dialog 컴포넌트 설정
 
 **편집 전:**
-```json  
+
+```json
 {
   "DialogContent": {
     "options": {
@@ -204,6 +210,7 @@ result = mapper.convert_with_json_workflow(html_string, "edited_components.json"
 ```
 
 **편집 후:**
+
 ```json
 {
   "DialogContent": {
@@ -222,6 +229,7 @@ result = mapper.convert_with_json_workflow(html_string, "edited_components.json"
 ```
 
 **결과:**
+
 ```jsx
 <DialogContent size="lg" className="sm:max-w-2xl">
   {/* content */}
@@ -288,7 +296,7 @@ result = mapper.convert_with_json_workflow(html_string, "edited_components.json"
 
 ## 🎯 권장 워크플로우
 
-```
+```text
 1. HTML 제공 → 컴포넌트 자동 추출 → JSON 생성
 2. JSON 파일 편집 → variant/size/props 선택
 3. 편집된 JSON → shadcn 코드 자동 생성

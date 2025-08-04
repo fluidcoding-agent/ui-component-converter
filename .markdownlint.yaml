@@ -1,0 +1,71 @@
+# Markdownlint configuration
+# See: https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md
+
+extends: null
+rules:
+  # Line length
+  MD013:
+    line_length: 120
+    code_blocks: false
+    tables: false
+    headings: false
+
+  # Multiple consecutive blank lines
+  MD012: false
+
+  # Trailing spaces
+  MD009:
+    br_spaces: 2
+    list_item_empty_lines: false
+    strict: false
+
+  # Hard tabs
+  MD010:
+    code_blocks: false
+
+  # Reversed link syntax
+  MD011: true
+
+  # Multiple headers with the same content
+  MD024:
+    allow_different_nesting: true
+
+  # Multiple top level headers in the same document
+  MD025:
+    front_matter_title: "^\\s*title\\s*[:=]"
+
+  # Punctuation in headers
+  MD026:
+    punctuation: ".,;:!?"
+
+  # Multiple spaces after hash on atx style header
+  MD019: true
+
+  # No space after hash on atx style header
+  MD018: true
+
+  # ATX style headers should be surrounded by blank lines
+  MD022: true
+
+  # Headers should start at the beginning of the line
+  MD023: true
+
+  # Unordered list style
+  MD004:
+    style: "dash"
+
+  # Ordered list item prefix
+  MD029:
+    style: "ordered"
+
+  # Code block style
+  MD046:
+    style: "fenced"
+
+  # Emphasis style
+  MD049:
+    style: "asterisk"
+
+  # Strong style
+  MD050:
+    style: "asterisk"

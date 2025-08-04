@@ -144,11 +144,11 @@ export function TranslationOptionsModal({
 
   return (
     <>
-      {/* 
+      {/*
         주의: Modal 컴포넌트는 현재 DSDS CLI에 포함되지 않았습니다.
         대신 기본 HTML dialog 요소나 다른 방법을 사용하거나,
         Modal 컴포넌트가 CLI에 추가될 때까지 기다려야 합니다.
-        
+
         현재 사용 가능한 컴포넌트만으로 구현하는 예시:
       */}
       <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
@@ -166,7 +166,7 @@ export function TranslationOptionsModal({
               <span className="sr-only">창닫기</span>
             </Button>
           </div>
-          
+
           {/* 모달 본문 */}
           <div className="p-6 space-y-6">
             {/* Section 1: 기능 선택 */}
@@ -254,7 +254,7 @@ export function TranslationOptionsModal({
               </Card>
             </section>
           </div>
-          
+
           {/* 모달 푸터 */}
           <div className="flex justify-end gap-2 p-6 border-t">
             <Button

@@ -1,14 +1,13 @@
-"""
-HTML to shadcn/ui 변환기 사용 예시
-"""
+"""HTML to shadcn/ui 변환기 사용 예시"""
 
-from html_to_shadcn_mapper import ShadcnMapper
+from shadcn_prompt_generator.html_to_shadcn_mapper import ShadcnMapper
+
 
 def main():
     mapper = ShadcnMapper()
-    
+
     # 사용자가 제공한 HTML
-    sample_html = '''
+    sample_html = """
     <div id="app" data-v-app>
       <div id="shareLink" class="modal-wrap shared-link">
         <div class="modal-dialog">
@@ -49,19 +48,20 @@ def main():
         <div id="note" class="note-layer-wrap" style="display: none"></div>
       </div>
     </div>
-    '''
-    
+    """
+
     print("🚀 HTML to shadcn/ui 변환 결과:")
     print("=" * 60)
-    
+
     result = mapper.convert_html_to_shadcn(sample_html)
     print(result)
-    
+
     print("\n" + "=" * 60)
     print("✅ 변환 완료!")
     print("\n📋 변환된 컴포넌트들:")
     for component in sorted(mapper.required_imports):
         print(f"  - {component}")
+
 
 if __name__ == "__main__":
     main()

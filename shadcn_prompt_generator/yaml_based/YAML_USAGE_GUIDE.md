@@ -63,6 +63,7 @@ components:
 ### 3단계: 사전 정의된 템플릿
 
 #### 🎨 Minimal 스타일
+
 ```yaml
 # shadcn_configs/minimal.yaml
 theme:
@@ -78,6 +79,7 @@ components:
 ```
 
 #### 🏢 Corporate 스타일
+
 ```yaml
 # shadcn_configs/corporate.yaml
 theme:
@@ -93,6 +95,7 @@ components:
 ```
 
 #### 🌈 Vibrant 스타일
+
 ```yaml
 # shadcn_configs/vibrant.yaml
 theme:
@@ -110,6 +113,7 @@ components:
 ## 💡 실제 사용 시나리오
 
 ### 시나리오 1: 새 프로젝트 시작
+
 ```bash
 # 1. 기본 템플릿 생성
 python yaml_based_mapper.py
@@ -119,6 +123,7 @@ python yaml_based_mapper.py
 ```
 
 ### 시나리오 2: 팀 프로젝트 설정 공유
+
 ```bash
 # 1. 팀 리드가 설정 파일 생성
 cp company_style.yaml shadcn_configs/
@@ -130,6 +135,7 @@ python yaml_based_mapper.py
 ```
 
 ### 시나리오 3: A/B 테스트용 설정
+
 ```yaml
 # shadcn_configs/version_a.yaml
 components:
@@ -137,7 +143,7 @@ components:
     variant: "outline"
     size: "sm"
 
-# shadcn_configs/version_b.yaml  
+# shadcn_configs/version_b.yaml
 components:
   Button:
     variant: "default"
@@ -147,6 +153,7 @@ components:
 ## 🔧 고급 설정
 
 ### 조건부 설정
+
 ```yaml
 components:
   Button:
@@ -158,6 +165,7 @@ components:
 ```
 
 ### 컴포넌트별 세부 설정
+
 ```yaml
 components:
   DialogContent:

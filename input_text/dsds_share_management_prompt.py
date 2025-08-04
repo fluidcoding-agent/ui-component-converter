@@ -108,18 +108,18 @@ export function ShareLinkModal({
 
   return (
     <>
-      {/* 
+      {/*
         주의: Modal 컴포넌트는 현재 DSDS CLI에 포함되지 않았습니다.
         대신 기본 HTML dialog 요소나 다른 방법을 사용하거나,
         Modal 컴포넌트가 CLI에 추가될 때까지 기다려야 합니다.
-        
+
         현재 사용 가능한 컴포넌트만으로 구현하는 예시:
       */}
       <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4">
         <div className="bg-white rounded-lg shadow-lg max-w-md w-full p-6">
           {/* 제목 */}
           <h2 className="text-xl font-semibold mb-4">공유 링크</h2>
-          
+
           <div className="space-y-4">
             {/* 안내 텍스트 */}
             <p className="text-gray-700">
@@ -161,7 +161,7 @@ export function ShareLinkModal({
               </CardContent>
             </Card>
           </div>
-          
+
           {/* 푸터 */}
           <div className="flex justify-end mt-6">
             <Button variant="secondary" size="lg">

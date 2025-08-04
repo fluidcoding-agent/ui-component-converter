@@ -1,13 +1,12 @@
-"""
-사용자 편집 JSON으로 변환 테스트
-"""
+"""사용자 편집 JSON으로 변환 테스트"""
 
 from json_component_extractor import JsonBasedShadcnMapper
 
+
 def test_user_customized_conversion():
     mapper = JsonBasedShadcnMapper()
-    
-    sample_html = '''
+
+    sample_html = """
     <div id="app" data-v-app>
       <div id="shareLink" class="modal-wrap shared-link">
         <div class="modal-dialog">
@@ -37,15 +36,18 @@ def test_user_customized_conversion():
         </div>
       </div>
     </div>
-    '''
-    
+    """
+
     print("🎯 사용자 편집 JSON으로 변환 테스트")
     print("=" * 50)
-    
+
     # 사용자가 편집한 JSON 설정 사용
-    result = mapper.convert_with_json_workflow(sample_html, "user_customized_components.json")
-    
+    result = mapper.convert_with_json_workflow(
+        sample_html, "user_customized_components.json"
+    )
+
     print(result)
+
 
 if __name__ == "__main__":
     test_user_customized_conversion()

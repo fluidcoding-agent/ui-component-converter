@@ -16,7 +16,7 @@
         "variants": {
           "available": [
             "default",
-            "destructive", 
+            "destructive",
             "outline",
             "secondary",
             "ghost",
@@ -28,7 +28,7 @@
         "sizes": {
           "available": [
             "default",
-            "sm", 
+            "sm",
             "lg",
             "icon"
           ],

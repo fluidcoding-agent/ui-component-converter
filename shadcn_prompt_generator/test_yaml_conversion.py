@@ -1,14 +1,13 @@
-"""
-YAML 설정을 사용한 실제 변환 테스트
-"""
+"""YAML 설정을 사용한 실제 변환 테스트"""
 
-from yaml_based_mapper import YamlBasedShadcnMapper
+from shadcn_prompt_generator.yaml_based.yaml_based_mapper import YamlBasedShadcnMapper
+
 
 def test_yaml_conversion():
     """YAML 설정으로 변환 테스트"""
     mapper = YamlBasedShadcnMapper()
-    
-    html_sample = '''
+
+    html_sample = """
     <div id="app" data-v-app>
       <div id="shareLink" class="modal-wrap shared-link">
         <div class="modal-dialog">
@@ -40,44 +39,45 @@ def test_yaml_conversion():
         </div>
       </div>
     </div>
-    '''
-    
+    """
+
     print("🎯 YAML 설정별 변환 결과 비교")
     print("=" * 60)
-    
+
     configs = ["minimal", "corporate", "vibrant"]
-    
+
     for config in configs:
         print(f"\n🎨 {config.upper()} 스타일 적용:")
         print("-" * 40)
-        
+
         try:
             result = mapper.convert_with_yaml_config(html_sample, config)
-            
+
             # Button 컴포넌트 부분만 추출해서 보여주기
-            lines = result.split('\n')
+            lines = result.split("\n")
             button_lines = []
             in_button = False
-            
+
             for line in lines:
-                if '<Button' in line:
+                if "<Button" in line:
                     in_button = True
                 if in_button:
                     button_lines.append(line)
-                if in_button and '</Button>' in line:
+                if in_button and "</Button>" in line:
                     break
-            
+
             if button_lines:
                 print("Button 컴포넌트 예시:")
                 for line in button_lines[:3]:  # 처음 3줄만
                     print(f"  {line}")
                 print("  ...")
-            
+
         except Exception as e:
             print(f"❌ 오류: {e}")
-    
-    print(f"\n✅ 테스트 완료!")
+
+    print("\n✅ 테스트 완료!")
     print("💡 전체 결과를 보려면 각 설정으로 개별 실행해보세요.")
+
 
 if __name__ == "__main__":
     test_yaml_conversion()

@@ -1,13 +1,12 @@
-"""
-JSON 생성 테스트
-"""
+"""JSON 생성 테스트"""
 
 from json_component_extractor import JsonComponentExtractor
 
+
 def test_json_generation():
     extractor = JsonComponentExtractor()
-    
-    sample_html = '''
+
+    sample_html = """
     <div id="app" data-v-app>
       <div id="shareLink" class="modal-wrap shared-link">
         <div class="modal-dialog">
@@ -37,10 +36,13 @@ def test_json_generation():
         </div>
       </div>
     </div>
-    '''
-    
-    output_path = extractor.extract_components_to_json(sample_html, "example_components.json")
+    """
+
+    output_path = extractor.extract_components_to_json(
+        sample_html, "example_components.json"
+    )
     print(f"JSON 파일 생성 완료: {output_path}")
+
 
 if __name__ == "__main__":
     test_json_generation()

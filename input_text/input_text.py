@@ -8,11 +8,11 @@ INPUT = """
   <div id="app" data-v-app>
     <!-- 공유 링크 모달 래퍼 -->
     <div id="shareLink" class="modal-wrap shared-link">
-      
+
       <!-- 모달 다이얼로그 -->
       <div class="modal-dialog">
         <div class="modal-content">
-          
+
           <!-- 모달 헤더 -->
           <div class="modal-header">
             <h4 class="modal-title">공유 링크</h4>
@@ -20,7 +20,7 @@ INPUT = """
               <span class="a11y-hidden">창닫기</span>
             </button>
           </div>
-          
+
           <!-- 모달 본문 -->
           <div class="modal-body">
             <p class="text">
@@ -43,15 +43,15 @@ INPUT = """
               </button>
             </div>
           </div>
-          
+
           <!-- 모달 푸터 -->
           <div class="modal-footer">
             <button class="basic-btn large" type="button">닫기</button>
           </div>
-          
+
         </div>
       </div>
-      
+
       <!-- 노트 레이어 (숨김) -->
       <div id="note" class="note-layer-wrap" style="display: none"></div>
     </div>
@@ -111,7 +111,7 @@ Page
 		- `padding-top: 16px; border-top: 1px solid #e0e0e0;`
 	- `.note-layer-wrap`
 		- 모달 외부에서 추가 정보를 표시하는 레이어(초기에는 숨김)
-	
+
 위 레이아웃을 따르면서 shadcn의 ui 형태를 씌운 페이지를 만들어 주세요.
 </task>"""
 
@@ -125,11 +125,11 @@ INPUT_WO_DESIGN = """
   <div id="app" data-v-app>
     <!-- 공유 링크 모달 래퍼 -->
     <div id="shareLink" class="modal-wrap shared-link">
-      
+
       <!-- 모달 다이얼로그 -->
       <div class="modal-dialog">
         <div class="modal-content">
-          
+
           <!-- 모달 헤더 -->
           <div class="modal-header">
             <h4 class="modal-title">공유 링크</h4>
@@ -137,7 +137,7 @@ INPUT_WO_DESIGN = """
               <span class="a11y-hidden">창닫기</span>
             </button>
           </div>
-          
+
           <!-- 모달 본문 -->
           <div class="modal-body">
             <p class="text">
@@ -160,15 +160,15 @@ INPUT_WO_DESIGN = """
               </button>
             </div>
           </div>
-          
+
           <!-- 모달 푸터 -->
           <div class="modal-footer">
             <button class="basic-btn large" type="button">닫기</button>
           </div>
-          
+
         </div>
       </div>
-      
+
       <!-- 노트 레이어 (숨김) -->
       <div id="note" class="note-layer-wrap" style="display: none"></div>
     </div>
@@ -228,6 +228,6 @@ Page
 		- `padding-top: 16px; border-top: 1px solid #e0e0e0;`
 	- `.note-layer-wrap`
 		- 모달 외부에서 추가 정보를 표시하는 레이어(초기에는 숨김)
-	
+
 위 레이아웃을 따르는 페이지를 만들어 주세요.
 </task>"""
