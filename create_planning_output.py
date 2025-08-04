@@ -1,5 +1,3 @@
-"""input.py의 요구사항을 사용해서 shadcn UI 모달 페이지를 생성하는 스크립트"""
-
 import asyncio
 
 from input_text.dsds_input_text import INPUT as DSDS_INPUT
@@ -9,9 +7,9 @@ from prompt.planning_prompt import PLANNING_PROMPTS
 OPENROUTER_API = ""
 
 
-async def create_modal_page():
-    """AI Planning Agent를 사용해서 모달 페이지 생성 계획 수립"""
-    # API 키 설정
+async def create_modal_page() -> None:
+    """Establish modal page creation plan using AI Planning Agent."""
+    # API key setup
     api_key = OPENROUTER_API
 
     async with OpenRouterClient(api_key) as client:
@@ -19,9 +17,8 @@ async def create_modal_page():
 
         messages = [Message(role="user", content=DSDS_INPUT)]
 
-        print("=" * 80)
+        print("=" * 80)  # noqa: T201
 
-        # 스트리밍으로 코드 받기
         async for chunk in client.create_message_stream(
             model="anthropic/claude-sonnet-4",
             system_prompt=system_prompt,
@@ -32,9 +29,9 @@ async def create_modal_page():
             if "choices" in chunk and len(chunk["choices"]) > 0:
                 delta = chunk["choices"][0].get("delta", {})
                 if "content" in delta:
-                    print(delta["content"], end="", flush=True)
+                    print(delta["content"], end="", flush=True)  # noqa: T201
 
-        print("\n" + "=" * 80)
+        print("\n" + "=" * 80)  # noqa: T201
 
 
 if __name__ == "__main__":

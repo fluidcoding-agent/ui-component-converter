@@ -1,15 +1,16 @@
-"""HTML to shadcn/ui Component Mapper
-HTML 구조를 분석하여 shadcn/ui 컴포넌트로 매핑하는 도구
+"""HTML to shadcn/ui Component Mapper.
+
+Tool for analyzing HTML structure and mapping it to shadcn/ui components.
 """
 
 from dataclasses import dataclass
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, NavigableString, Tag
 
 
 @dataclass
 class ComponentMapping:
-    """컴포넌트 매핑 정보를 저장하는 데이터 클래스"""
+    """Data class for storing component mapping information."""
 
     shadcn_component: str
     props: dict[str, str]
@@ -18,16 +19,16 @@ class ComponentMapping:
 
 
 class ShadcnMapper:
-    """HTML을 shadcn/ui 컴포넌트로 매핑하는 클래스"""
+    """Class for mapping HTML to shadcn/ui components."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.component_mappings = self._init_component_mappings()
         self.required_imports = set()
 
     def _init_component_mappings(self) -> dict[str, ComponentMapping]:
-        """Shadcn 컴포넌트 매핑 규칙 정의"""
+        """Define mapping rules for shadcn components."""
         return {
-            # Modal/Dialog 관련
+            # Modal/Dialog
             "modal-wrap": ComponentMapping("Dialog", {}),
             "modal-dialog": ComponentMapping(
                 "DialogContent", {"className": "sm:max-w-md"}
@@ -38,18 +39,18 @@ class ShadcnMapper:
             "modal-body": ComponentMapping("div", {"className": "space-y-4"}),
             "modal-footer": ComponentMapping("DialogFooter", {}),
             "modal-close": ComponentMapping("DialogClose", {"asChild": "true"}),
-            # Button 관련
+            # Button
             "basic-btn": ComponentMapping("Button", {}),
             "btn-text-link": ComponentMapping("Button", {"variant": "link"}),
             "icon-only": ComponentMapping(
                 "Button", {"variant": "outline", "size": "icon"}
             ),
-            # Form/Input 관련
+            # Form/Input
             "copy-box": ComponentMapping("div", {"className": "flex space-x-2"}),
             "url": ComponentMapping(
                 "Input", {"readOnly": "true", "className": "flex-1"}
             ),
-            # Text 관련
+            # Text
             "text": ComponentMapping(
                 "p", {"className": "text-sm text-muted-foreground"}
             ),
@@ -61,18 +62,18 @@ class ShadcnMapper:
         }
 
     def parse_html(self, html_string: str) -> BeautifulSoup:
-        """Parse HTML string"""
+        """Parse HTML string."""
         return BeautifulSoup(html_string, "html.parser")
 
-    def extract_classes(self, element) -> list[str]:
-        """Extract class list from element"""
+    def extract_classes(self, element: Tag) -> list[str]:
+        """Extract class list from element."""
         classes = element.get("class", [])
         if isinstance(classes, str):
             return classes.split()
         return classes
 
-    def map_element_to_shadcn(self, element) -> ComponentMapping:
-        """Maps HTML elements to shadcn components"""
+    def map_element_to_shadcn(self, element: Tag) -> ComponentMapping:
+        """Maps HTML elements to shadcn components."""
         classes = self.extract_classes(element)
 
         # Check mapping priority based on class names
@@ -98,18 +99,15 @@ class ShadcnMapper:
 
         return ComponentMapping("div", {})
 
-    def generate_component_code(self, element, depth=0) -> str:
-        """Convert HTML elements to shadcn component code"""
-        if element.name is None:
-            text = element.strip()
-            if text:
-                return f"{'  ' * depth}{text}\n"
-            return ""
+    def _handle_text_node(self, element: Tag | NavigableString, depth: int) -> str:
+        """Handle text nodes."""
+        text = element.strip()
+        if text:
+            return f"{'  ' * depth}{text}\n"
+        return ""
 
-        mapping = self.map_element_to_shadcn(element)
-        component_name = mapping.shadcn_component
-
-        # Generate props
+    def _generate_props_string(self, mapping: ComponentMapping, element: Tag) -> str:
+        """Generate props string for component."""
         props_str = ""
         for key, value in mapping.props.items():
             if value == "true":
@@ -117,36 +115,61 @@ class ShadcnMapper:
             else:
                 props_str += f' {key}="{value}"'
 
-        # Handle additional attributes (id, type, etc.)
+        # Handle additional attributes
         if element.get("id"):
             props_str += f' id="{element.get("id")}"'
-        if element.get("type") and element.name == "button":
-            pass  # The type is not generally used in Button components
 
-        indent = "  " * depth
+        return props_str
 
-        # Get only the direct text content (to prevent duplication)
-        direct_text = ""
+    def _get_direct_text(self, element: Tag) -> str:
+        """Get direct text content from element."""
         text_nodes = [child for child in element.children if child.name is None]
         if text_nodes:
-            direct_text = " ".join(
-                [node.strip() for node in text_nodes if node.strip()]
-            )
+            return " ".join([node.strip() for node in text_nodes if node.strip()])
+        return ""
 
-        # Process child elements (excluding text nodes)
+    def _process_children(self, element: Tag, depth: int) -> str:
+        """Process child elements."""
         children_code = ""
         for child in element.children:
-            # Only if it's not a text node
             children_code += self.generate_component_code(child, depth + 1)
+        return children_code
 
-        # 특별한 경우 처리
+    def _handle_special_cases(
+        self, element: Tag, props_str: str, direct_text: str
+    ) -> tuple[str, str]:
+        """Handle special component cases."""
         if "url" in self.extract_classes(element) and element.string:
-            # URL 버튼을 Input으로 변환할 때 value 추가
             url_value = element.string.strip()
             props_str += f' value="{url_value}"'
-            direct_text = ""  # Input에는 텍스트 내용 불필요
+            direct_text = ""  # No text content needed for Input
+        return props_str, direct_text
 
-        # 컴포넌트 생성
+    def generate_component_code(
+        self, element: Tag | NavigableString, depth: int = 0
+    ) -> str:
+        """Convert HTML elements to shadcn component code."""
+        # Handle text nodes
+        if element.name is None:
+            return self._handle_text_node(element, depth)
+
+        mapping = self.map_element_to_shadcn(element)
+        component_name = mapping.shadcn_component
+        indent = "  " * depth
+
+        # Generate props
+        props_str = self._generate_props_string(mapping, element)
+
+        # Get direct text and process children
+        direct_text = self._get_direct_text(element)
+        children_code = self._process_children(element, depth)
+
+        # Handle special cases
+        props_str, direct_text = self._handle_special_cases(
+            element, props_str, direct_text
+        )
+
+        # Generate component
         if children_code.strip() or direct_text:
             result = f"{indent}<{component_name}{props_str}>\n"
             if direct_text:
@@ -159,11 +182,11 @@ class ShadcnMapper:
         return result
 
     def generate_imports(self) -> str:
-        """필요한 import 문 생성"""
+        """Generate necessary import statement."""
         if not self.required_imports:
             return ""
 
-        # shadcn 컴포넌트들을 분류
+        # Classify shadcn components
         dialog_components = [
             comp for comp in self.required_imports if comp.startswith("Dialog")
         ]
@@ -191,68 +214,23 @@ class ShadcnMapper:
         return "\n".join(imports) + "\n\n" if imports else ""
 
     def convert_html_to_shadcn(self, html_string: str) -> str:
-        """HTML을 shadcn 컴포넌트로 변환"""
+        """Convert HTML to shadcn components."""
         self.required_imports.clear()
         soup = self.parse_html(html_string)
 
-        # 최상위 요소 찾기 (보통 첫 번째 div)
+        # Find the root element (usually the first div)
         root_element = soup.find("div")
         if not root_element:
-            return "// HTML 구조를 찾을 수 없습니다."
+            return "// No HTML structure found."
 
-        # 컴포넌트 코드 생성
+        # Generate component code
         component_code = self.generate_component_code(root_element)
 
-        # import 문 생성
+        # Generate import statements
         imports = self.generate_imports()
 
-        # 전체 코드 조합
-        full_code = f"""{imports}export function ShareLinkModal() {{
+        return f"""{imports}export function ShareLinkModal() {{ # TODO:
   return (
 {component_code.rstrip()}
   )
 }}"""
-
-        return full_code
-
-
-# 사용 예시
-if __name__ == "__main__":
-    mapper = ShadcnMapper()
-
-    sample_html = """
-    <div id="app" data-v-app>
-      <div id="shareLink" class="modal-wrap shared-link">
-        <div class="modal-dialog">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h4 class="modal-title">공유 링크</h4>
-              <button id="close-modal" class="modal-close" type="button">
-                <span class="a11y-hidden">창닫기</span>
-              </button>
-            </div>
-            <div class="modal-body">
-              <p class="text">
-                대화 공유를 위한 링크가 생성되었습니다.
-              </p>
-              <div class="copy-box">
-                <button type="button" class="url">
-                  https://assistant.samsungds.net/#/share-chat/c2782062-1677-40f4-be08-1369efcad0d5
-                </button>
-                <button type="button" class="basic-btn icon-only">
-                  <i class="btn-clip-copy"></i>
-                  <span>클립보드복사</span>
-                </button>
-              </div>
-            </div>
-            <div class="modal-footer">
-              <button class="basic-btn large" type="button">닫기</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    """
-
-    result = mapper.convert_html_to_shadcn(sample_html)
-    print(result)

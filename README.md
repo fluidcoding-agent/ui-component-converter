@@ -1,32 +1,22 @@
-# openrouter_plan_py
+# ui-component-converter
 
-## HTML to shadcn/ui Component Mapper
+## HTML to shadcn/ui Component Converter
 
 HTML 구조를 분석하여 shadcn/ui 컴포넌트로 자동 변환하는 도구입니다.
 
 ### 주요 기능
 
 - HTML 구조 파싱 및 분석
-- CSS 클래스 기반 컴포넌트 매핑
+- JSON 기반 컴포넌트 매핑 워크플로우
 - shadcn/ui 컴포넌트 코드 자동 생성
+- TSX 파일 자동 생성
 - 필요한 import 문 자동 생성
 
-### 사용 방법
+### JSON 워크플로우
 
-```python
-from html_to_shadcn_mapper import ShadcnMapper
-
-mapper = ShadcnMapper()
-html_string = '''<div class="modal-wrap">...</div>'''
-result = mapper.convert_html_to_shadcn(html_string)
-print(result)
-```
-
-### 실행 예시
-
-```bash
-python example_shadcn_conversion.py
-```
+1. **HTML에서 컴포넌트 추출** → JSON 생성
+2. **사용자가 JSON 편집** → variant 선택
+3. **편집된 JSON** → shadcn 코드 생성
 
 ## virtualenv setting
 
@@ -42,14 +32,41 @@ python -m virtualenv venv
 . venv/bin/activate
 ```
 
-## 패키지 설치
-
-```bash
-pip install -r requirements.txt
-```
-
 ### Install requirement
 
 ```bash
 pip install -r requirements.txt
 ```
+
+### 사용 방법
+
+#### JSON 기반 변환기 실행
+
+```bash
+# 기본 HTML 입력으로 변환
+python shadcn_prompt_generator/json_based/json_converter.py
+
+# 커스텀 HTML 입력으로 변환
+python shadcn_prompt_generator/json_based/json_converter.py --input "your_html_string"
+```
+
+#### 프로그래밍 방식 사용
+
+```python
+from shadcn_prompt_generator.json_based.json_converter import JsonConverterApp
+
+app = JsonConverterApp()
+
+# HTML에서 컴포넌트 추출하여 JSON 생성
+html_string = '''<div class="modal-wrap">...</div>'''
+app.extract_components(html_string)
+
+# JSON 설정을 사용하여 변환
+result = app.convert_with_json(html_string)
+print(result)
+```
+
+### 출력 파일
+
+- `extracted_components.json`: 추출된 컴포넌트 설정
+- `GeneratedComponent.tsx`: 생성된 shadcn/ui 컴포넌트
